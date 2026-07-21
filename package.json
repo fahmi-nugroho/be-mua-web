@@ -1,0 +1,23 @@
+{
+  "name": "backend_mua",
+  "version": "1.0.0",
+  "description": "Backend System for my wife works, who is a makeup artist.",
+  "keywords": [
+    "backend-mua"
+  ],
+  "license": "ISC",
+  "author": "fahmi-nugroho",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
+  }
+}
