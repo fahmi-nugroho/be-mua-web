@@ -48,3 +48,4 @@ ehthumbs.db
 Thumbs.db
 .vscode/
 .idea/
+/src/generated/prisma
