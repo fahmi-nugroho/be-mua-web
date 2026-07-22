@@ -1,12 +1,9 @@
-import express, { type Express, type Request, type Response } from 'express';
+import express, { type Application } from 'express';
+import testRoutes from './routes/test.route.ts'
 
-const app: Express = express();
-const port = 3000;
+const app: Application = express();
 
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello World!');
-});
+app.use(express.json());
+app.use('/api/v1/users', testRoutes); 
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
-});
+export default app;
