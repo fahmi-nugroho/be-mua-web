@@ -1,9 +1,12 @@
 import express, { type Application } from 'express';
-import testRoutes from './routes/test.route.ts'
+import authRoutes from './routes/auth.route.ts'
+import { errorMiddleware } from './middlewares/error.middleware.ts';
 
 const app: Application = express();
 
 app.use(express.json());
-app.use('/api/v1/users', testRoutes); 
+app.use('/api/v1/auth', authRoutes); 
+
+app.use(errorMiddleware)
 
 export default app;
