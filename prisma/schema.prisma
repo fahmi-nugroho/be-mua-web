@@ -12,18 +12,102 @@ datasource db {
   provider = "postgresql"
 }
 
-model User { 
-  id    Int     @id @default(autoincrement()) 
-  email String  @unique
-  name  String?
-  posts Post[]
-} 
+model Portofolio {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String
+  imageBefore String
+  imageAfter  String
+  createdAt  DateTime @default(now())
+}
 
-model Post { 
-  id        Int     @id @default(autoincrement()) 
-  title     String
-  content   String?
-  published Boolean @default(false) 
-  author    User    @relation(fields: [authorId], references: [id]) 
-  authorId  Int
-} 
+model BlockedDate {
+  id          Int      @id @default(autoincrement())
+  blockedDate DateTime
+  reason      String
+}
+
+enum BookingStatus {
+  PENDING
+  DP_PAID
+  PAID
+}
+model Booking {
+  id            String @id @default(uuid())
+  customer      Customer @relation(fields: [customerId], references: [id])
+  customerId    String
+  service       Service @relation(fields: [serviceId], references: [id])
+  serviceId     Int
+  eventDate     DateTime
+  venueAddress  String
+  status        BookingStatus @default(PENDING)
+  totalPrice    Int
+  createdAt     DateTime @default(now())
+  payments      Payment[]
+  reviews       Review[]
+  bookingAddons BookingAddon[]
+}
+
+model Service {
+  id Int @id @default(autoincrement())
+  bookings  Booking[]
+  name      String
+  category  String
+  basePrice Int
+  isActive  Boolean @default(true)
+}
+
+model Customer {
+  id              String @id @default(uuid())
+  bookings        Booking[]
+  name            String
+  whatsappNumber  String
+  createdAt       DateTime @default(now())
+}
+
+enum PaymentType {
+  DP
+  LUNAS
+}
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+}
+model Payment {
+  id            String @id @default(uuid())
+  booking       Booking @relation(fields: [bookingId], references: [id])
+  bookingId     String
+  paymentType   PaymentType
+  amount        Int
+  paymentMethod String
+  gatewayRef    String
+  status        PaymentStatus
+  paidAt        DateTime?
+}
+
+model Review {
+  id          Int @id @default(autoincrement())
+  booking     Booking @relation(fields: [bookingId], references: [id])
+  bookingId   String @unique
+  rating      Int
+  comment     String? @db.Text
+  isApproved  Boolean @default(false)
+}
+
+model BookingAddon {
+  booking Booking @relation(fields: [bookingId], references: [id])
+  bookingId       String
+  addon           Addon @relation(fields: [addonId], references: [id])
+  addonId         Int
+  priceAtBooking  Int
+
+  // [DIUBAH] Menggunakan Composite Primary Key agar 1 booking bisa banyak addon
+  @@id([bookingId, addonId])
+}
+
+model Addon {
+  id            Int @id @default(autoincrement())
+  bookingAddons BookingAddon[]
+  name          String
+  price         Int
+}
