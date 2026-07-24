@@ -31,8 +31,8 @@ export * from "./enums.ts"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Portofolios
+ * const portofolios = await prisma.portofolio.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,12 +42,47 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model User
+ * Model Portofolio
  * 
  */
-export type User = Prisma.UserModel
+export type Portofolio = Prisma.PortofolioModel
 /**
- * Model Post
+ * Model BlockedDate
  * 
  */
-export type Post = Prisma.PostModel
+export type BlockedDate = Prisma.BlockedDateModel
+/**
+ * Model Booking
+ * 
+ */
+export type Booking = Prisma.BookingModel
+/**
+ * Model Service
+ * 
+ */
+export type Service = Prisma.ServiceModel
+/**
+ * Model Customer
+ * 
+ */
+export type Customer = Prisma.CustomerModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
+ * Model BookingAddon
+ * 
+ */
+export type BookingAddon = Prisma.BookingAddonModel
+/**
+ * Model Addon
+ * 
+ */
+export type Addon = Prisma.AddonModel
