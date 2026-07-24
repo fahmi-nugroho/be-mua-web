@@ -18,47 +18,47 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
- * Model Portofolio
+ * Model User
  * 
  */
-export type Portofolio = Prisma.PortofolioModel
+export type User = Prisma.UserModel
 /**
  * Model BlockedDate
  * 
  */
 export type BlockedDate = Prisma.BlockedDateModel
 /**
- * Model Booking
+ * Model PortofolioCategory
  * 
  */
-export type Booking = Prisma.BookingModel
+export type PortofolioCategory = Prisma.PortofolioCategoryModel
+/**
+ * Model Portofolio
+ * 
+ */
+export type Portofolio = Prisma.PortofolioModel
 /**
  * Model Service
  * 
  */
 export type Service = Prisma.ServiceModel
 /**
- * Model Customer
+ * Model Addon
  * 
  */
-export type Customer = Prisma.CustomerModel
+export type Addon = Prisma.AddonModel
 /**
- * Model Payment
+ * Model ServiceAddon
  * 
  */
-export type Payment = Prisma.PaymentModel
+export type ServiceAddon = Prisma.ServiceAddonModel
 /**
- * Model Review
+ * Model Booking
  * 
  */
-export type Review = Prisma.ReviewModel
+export type Booking = Prisma.BookingModel
 /**
  * Model BookingAddon
  * 
  */
 export type BookingAddon = Prisma.BookingAddonModel
-/**
- * Model Addon
- * 
- */
-export type Addon = Prisma.AddonModel

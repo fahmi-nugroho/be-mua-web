@@ -29,35 +29,46 @@ export type AggregateService = {
 export type ServiceAvgAggregateOutputType = {
   id: number | null
   basePrice: number | null
+  duration: number | null
 }
 
 export type ServiceSumAggregateOutputType = {
   id: number | null
   basePrice: number | null
+  duration: number | null
 }
 
 export type ServiceMinAggregateOutputType = {
   id: number | null
   name: string | null
-  category: string | null
+  description: string | null
   basePrice: number | null
+  duration: number | null
   isActive: boolean | null
+  createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type ServiceMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  category: string | null
+  description: string | null
   basePrice: number | null
+  duration: number | null
   isActive: boolean | null
+  createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type ServiceCountAggregateOutputType = {
   id: number
   name: number
-  category: number
+  description: number
   basePrice: number
+  duration: number
   isActive: number
+  createdAt: number
+  updateAt: number
   _all: number
 }
 
@@ -65,35 +76,46 @@ export type ServiceCountAggregateOutputType = {
 export type ServiceAvgAggregateInputType = {
   id?: true
   basePrice?: true
+  duration?: true
 }
 
 export type ServiceSumAggregateInputType = {
   id?: true
   basePrice?: true
+  duration?: true
 }
 
 export type ServiceMinAggregateInputType = {
   id?: true
   name?: true
-  category?: true
+  description?: true
   basePrice?: true
+  duration?: true
   isActive?: true
+  createdAt?: true
+  updateAt?: true
 }
 
 export type ServiceMaxAggregateInputType = {
   id?: true
   name?: true
-  category?: true
+  description?: true
   basePrice?: true
+  duration?: true
   isActive?: true
+  createdAt?: true
+  updateAt?: true
 }
 
 export type ServiceCountAggregateInputType = {
   id?: true
   name?: true
-  category?: true
+  description?: true
   basePrice?: true
+  duration?: true
   isActive?: true
+  createdAt?: true
+  updateAt?: true
   _all?: true
 }
 
@@ -186,9 +208,12 @@ export type ServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ServiceGroupByOutputType = {
   id: number
   name: string
-  category: string
+  description: string
   basePrice: number
+  duration: number
   isActive: boolean
+  createdAt: Date
+  updateAt: Date
   _count: ServiceCountAggregateOutputType | null
   _avg: ServiceAvgAggregateOutputType | null
   _sum: ServiceSumAggregateOutputType | null
@@ -217,18 +242,26 @@ export type ServiceWhereInput = {
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   id?: Prisma.IntFilter<"Service"> | number
   name?: Prisma.StringFilter<"Service"> | string
-  category?: Prisma.StringFilter<"Service"> | string
+  description?: Prisma.StringFilter<"Service"> | string
   basePrice?: Prisma.IntFilter<"Service"> | number
+  duration?: Prisma.IntFilter<"Service"> | number
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  serviceAddons?: Prisma.ServiceAddonListRelationFilter
   bookings?: Prisma.BookingListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+  serviceAddons?: Prisma.ServiceAddonOrderByRelationAggregateInput
   bookings?: Prisma.BookingOrderByRelationAggregateInput
 }
 
@@ -238,18 +271,25 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   name?: Prisma.StringFilter<"Service"> | string
-  category?: Prisma.StringFilter<"Service"> | string
+  description?: Prisma.StringFilter<"Service"> | string
   basePrice?: Prisma.IntFilter<"Service"> | number
+  duration?: Prisma.IntFilter<"Service"> | number
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Service"> | Date | string
+  serviceAddons?: Prisma.ServiceAddonListRelationFilter
   bookings?: Prisma.BookingListRelationFilter
 }, "id">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
   _avg?: Prisma.ServiceAvgOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
@@ -263,66 +303,139 @@ export type ServiceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ServiceScalarWhereWithAggregatesInput | Prisma.ServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Service"> | number
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
-  category?: Prisma.StringWithAggregatesFilter<"Service"> | string
+  description?: Prisma.StringWithAggregatesFilter<"Service"> | string
   basePrice?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  duration?: Prisma.IntWithAggregatesFilter<"Service"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
+  updateAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
 }
 
 export type ServiceCreateInput = {
   name: string
-  category: string
+  description: string
   basePrice: number
-  isActive?: boolean
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonCreateNestedManyWithoutServiceInput
   bookings?: Prisma.BookingCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateInput = {
   id?: number
   name: string
-  category: string
+  description: string
   basePrice: number
-  isActive?: boolean
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedCreateNestedManyWithoutServiceInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUpdateManyWithoutServiceNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedUpdateManyWithoutServiceNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyInput = {
   id?: number
   name: string
-  category: string
+  description: string
   basePrice: number
-  isActive?: boolean
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
 }
 
 export type ServiceUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ServiceCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+}
+
+export type ServiceAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+}
+
+export type ServiceMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+}
+
+export type ServiceMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+}
+
+export type ServiceSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
@@ -330,38 +443,18 @@ export type ServiceScalarRelationFilter = {
   isNot?: Prisma.ServiceWhereInput
 }
 
-export type ServiceCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+export type ServiceCreateNestedOneWithoutServiceAddonsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutServiceAddonsInput, Prisma.ServiceUncheckedCreateWithoutServiceAddonsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutServiceAddonsInput
+  connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-}
-
-export type ServiceMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
-}
-
-export type ServiceMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
-}
-
-export type ServiceSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+export type ServiceUpdateOneRequiredWithoutServiceAddonsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutServiceAddonsInput, Prisma.ServiceUncheckedCreateWithoutServiceAddonsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutServiceAddonsInput
+  upsert?: Prisma.ServiceUpsertWithoutServiceAddonsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutServiceAddonsInput, Prisma.ServiceUpdateWithoutServiceAddonsInput>, Prisma.ServiceUncheckedUpdateWithoutServiceAddonsInput>
 }
 
 export type ServiceCreateNestedOneWithoutBookingsInput = {
@@ -378,23 +471,89 @@ export type ServiceUpdateOneRequiredWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutBookingsInput, Prisma.ServiceUpdateWithoutBookingsInput>, Prisma.ServiceUncheckedUpdateWithoutBookingsInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type ServiceCreateWithoutServiceAddonsInput = {
+  name: string
+  description: string
+  basePrice: number
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutServiceAddonsInput = {
+  id?: number
+  name: string
+  description: string
+  basePrice: number
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutServiceAddonsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutServiceAddonsInput, Prisma.ServiceUncheckedCreateWithoutServiceAddonsInput>
+}
+
+export type ServiceUpsertWithoutServiceAddonsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutServiceAddonsInput, Prisma.ServiceUncheckedUpdateWithoutServiceAddonsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutServiceAddonsInput, Prisma.ServiceUncheckedCreateWithoutServiceAddonsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutServiceAddonsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutServiceAddonsInput, Prisma.ServiceUncheckedUpdateWithoutServiceAddonsInput>
+}
+
+export type ServiceUpdateWithoutServiceAddonsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutServiceAddonsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateWithoutBookingsInput = {
   name: string
-  category: string
+  description: string
   basePrice: number
-  isActive?: boolean
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutBookingsInput = {
   id?: number
   name: string
-  category: string
+  description: string
   basePrice: number
-  isActive?: boolean
+  duration: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutBookingsInput = {
@@ -415,17 +574,25 @@ export type ServiceUpdateToOneWithWhereWithoutBookingsInput = {
 
 export type ServiceUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutBookingsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   basePrice?: Prisma.IntFieldUpdateOperationsInput | number
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 
@@ -434,10 +601,12 @@ export type ServiceUncheckedUpdateWithoutBookingsInput = {
  */
 
 export type ServiceCountOutputType = {
+  serviceAddons: number
   bookings: number
 }
 
 export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  serviceAddons?: boolean | ServiceCountOutputTypeCountServiceAddonsArgs
   bookings?: boolean | ServiceCountOutputTypeCountBookingsArgs
 }
 
@@ -454,6 +623,13 @@ export type ServiceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * ServiceCountOutputType without action
  */
+export type ServiceCountOutputTypeCountServiceAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceAddonWhereInput
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
 export type ServiceCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BookingWhereInput
 }
@@ -462,9 +638,13 @@ export type ServiceCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Type
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  category?: boolean
+  description?: boolean
   basePrice?: boolean
+  duration?: boolean
   isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
+  serviceAddons?: boolean | Prisma.Service$serviceAddonsArgs<ExtArgs>
   bookings?: boolean | Prisma.Service$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
@@ -472,29 +652,39 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  category?: boolean
+  description?: boolean
   basePrice?: boolean
+  duration?: boolean
   isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  category?: boolean
+  description?: boolean
   basePrice?: boolean
+  duration?: boolean
   isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectScalar = {
   id?: boolean
   name?: boolean
-  category?: boolean
+  description?: boolean
   basePrice?: boolean
+  duration?: boolean
   isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "basePrice" | "isActive", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "basePrice" | "duration" | "isActive" | "createdAt" | "updateAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  serviceAddons?: boolean | Prisma.Service$serviceAddonsArgs<ExtArgs>
   bookings?: boolean | Prisma.Service$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -504,14 +694,18 @@ export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
   objects: {
+    serviceAddons: Prisma.$ServiceAddonPayload<ExtArgs>[]
     bookings: Prisma.$BookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    category: string
+    description: string
     basePrice: number
+    duration: number
     isActive: boolean
+    createdAt: Date
+    updateAt: Date
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -906,6 +1100,7 @@ readonly fields: ServiceFieldRefs;
  */
 export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  serviceAddons<T extends Prisma.Service$serviceAddonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$serviceAddonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceAddonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookings<T extends Prisma.Service$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -938,9 +1133,12 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
 export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'Int'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
-  readonly category: Prisma.FieldRef<"Service", 'String'>
+  readonly description: Prisma.FieldRef<"Service", 'String'>
   readonly basePrice: Prisma.FieldRef<"Service", 'Int'>
+  readonly duration: Prisma.FieldRef<"Service", 'Int'>
   readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
+  readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
+  readonly updateAt: Prisma.FieldRef<"Service", 'DateTime'>
 }
     
 
@@ -1331,6 +1529,30 @@ export type ServiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Services to delete.
    */
   limit?: number
+}
+
+/**
+ * Service.serviceAddons
+ */
+export type Service$serviceAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceAddon
+   */
+  select?: Prisma.ServiceAddonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceAddon
+   */
+  omit?: Prisma.ServiceAddonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceAddonInclude<ExtArgs> | null
+  where?: Prisma.ServiceAddonWhereInput
+  orderBy?: Prisma.ServiceAddonOrderByWithRelationInput | Prisma.ServiceAddonOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceAddonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceAddonScalarFieldEnum | Prisma.ServiceAddonScalarFieldEnum[]
 }
 
 /**

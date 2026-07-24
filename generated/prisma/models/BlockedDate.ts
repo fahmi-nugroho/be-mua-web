@@ -36,20 +36,32 @@ export type BlockedDateSumAggregateOutputType = {
 
 export type BlockedDateMinAggregateOutputType = {
   id: number | null
-  blockedDate: Date | null
+  startAt: Date | null
+  endAt: Date | null
+  isFullDay: boolean | null
   reason: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type BlockedDateMaxAggregateOutputType = {
   id: number | null
-  blockedDate: Date | null
+  startAt: Date | null
+  endAt: Date | null
+  isFullDay: boolean | null
   reason: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type BlockedDateCountAggregateOutputType = {
   id: number
-  blockedDate: number
+  startAt: number
+  endAt: number
+  isFullDay: number
   reason: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -64,20 +76,32 @@ export type BlockedDateSumAggregateInputType = {
 
 export type BlockedDateMinAggregateInputType = {
   id?: true
-  blockedDate?: true
+  startAt?: true
+  endAt?: true
+  isFullDay?: true
   reason?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type BlockedDateMaxAggregateInputType = {
   id?: true
-  blockedDate?: true
+  startAt?: true
+  endAt?: true
+  isFullDay?: true
   reason?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type BlockedDateCountAggregateInputType = {
   id?: true
-  blockedDate?: true
+  startAt?: true
+  endAt?: true
+  isFullDay?: true
   reason?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -169,8 +193,12 @@ export type BlockedDateGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type BlockedDateGroupByOutputType = {
   id: number
-  blockedDate: Date
+  startAt: Date
+  endAt: Date
+  isFullDay: boolean
   reason: string
+  createdAt: Date
+  updatedAt: Date
   _count: BlockedDateCountAggregateOutputType | null
   _avg: BlockedDateAvgAggregateOutputType | null
   _sum: BlockedDateSumAggregateOutputType | null
@@ -198,14 +226,22 @@ export type BlockedDateWhereInput = {
   OR?: Prisma.BlockedDateWhereInput[]
   NOT?: Prisma.BlockedDateWhereInput | Prisma.BlockedDateWhereInput[]
   id?: Prisma.IntFilter<"BlockedDate"> | number
-  blockedDate?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  startAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  isFullDay?: Prisma.BoolFilter<"BlockedDate"> | boolean
   reason?: Prisma.StringFilter<"BlockedDate"> | string
+  createdAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
 }
 
 export type BlockedDateOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  blockedDate?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  isFullDay?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type BlockedDateWhereUniqueInput = Prisma.AtLeast<{
@@ -213,14 +249,22 @@ export type BlockedDateWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BlockedDateWhereInput | Prisma.BlockedDateWhereInput[]
   OR?: Prisma.BlockedDateWhereInput[]
   NOT?: Prisma.BlockedDateWhereInput | Prisma.BlockedDateWhereInput[]
-  blockedDate?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  startAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  isFullDay?: Prisma.BoolFilter<"BlockedDate"> | boolean
   reason?: Prisma.StringFilter<"BlockedDate"> | string
+  createdAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"BlockedDate"> | Date | string
 }, "id">
 
 export type BlockedDateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  blockedDate?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  isFullDay?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.BlockedDateCountOrderByAggregateInput
   _avg?: Prisma.BlockedDateAvgOrderByAggregateInput
   _max?: Prisma.BlockedDateMaxOrderByAggregateInput
@@ -233,53 +277,89 @@ export type BlockedDateScalarWhereWithAggregatesInput = {
   OR?: Prisma.BlockedDateScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BlockedDateScalarWhereWithAggregatesInput | Prisma.BlockedDateScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"BlockedDate"> | number
-  blockedDate?: Prisma.DateTimeWithAggregatesFilter<"BlockedDate"> | Date | string
+  startAt?: Prisma.DateTimeWithAggregatesFilter<"BlockedDate"> | Date | string
+  endAt?: Prisma.DateTimeWithAggregatesFilter<"BlockedDate"> | Date | string
+  isFullDay?: Prisma.BoolWithAggregatesFilter<"BlockedDate"> | boolean
   reason?: Prisma.StringWithAggregatesFilter<"BlockedDate"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"BlockedDate"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BlockedDate"> | Date | string
 }
 
 export type BlockedDateCreateInput = {
-  blockedDate: Date | string
+  startAt: Date | string
+  endAt: Date | string
+  isFullDay: boolean
   reason: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type BlockedDateUncheckedCreateInput = {
   id?: number
-  blockedDate: Date | string
+  startAt: Date | string
+  endAt: Date | string
+  isFullDay: boolean
   reason: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type BlockedDateUpdateInput = {
-  blockedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isFullDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlockedDateUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  blockedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isFullDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlockedDateCreateManyInput = {
   id?: number
-  blockedDate: Date | string
+  startAt: Date | string
+  endAt: Date | string
+  isFullDay: boolean
   reason: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type BlockedDateUpdateManyMutationInput = {
-  blockedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isFullDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlockedDateUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  blockedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isFullDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reason?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BlockedDateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  blockedDate?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  isFullDay?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type BlockedDateAvgOrderByAggregateInput = {
@@ -288,55 +368,87 @@ export type BlockedDateAvgOrderByAggregateInput = {
 
 export type BlockedDateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  blockedDate?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  isFullDay?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type BlockedDateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  blockedDate?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  isFullDay?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type BlockedDateSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 
 
 export type BlockedDateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  blockedDate?: boolean
+  startAt?: boolean
+  endAt?: boolean
+  isFullDay?: boolean
   reason?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["blockedDate"]>
 
 export type BlockedDateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  blockedDate?: boolean
+  startAt?: boolean
+  endAt?: boolean
+  isFullDay?: boolean
   reason?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["blockedDate"]>
 
 export type BlockedDateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  blockedDate?: boolean
+  startAt?: boolean
+  endAt?: boolean
+  isFullDay?: boolean
   reason?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["blockedDate"]>
 
 export type BlockedDateSelectScalar = {
   id?: boolean
-  blockedDate?: boolean
+  startAt?: boolean
+  endAt?: boolean
+  isFullDay?: boolean
   reason?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type BlockedDateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "blockedDate" | "reason", ExtArgs["result"]["blockedDate"]>
+export type BlockedDateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "startAt" | "endAt" | "isFullDay" | "reason" | "createdAt" | "updatedAt", ExtArgs["result"]["blockedDate"]>
 
 export type $BlockedDatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BlockedDate"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    blockedDate: Date
+    startAt: Date
+    endAt: Date
+    isFullDay: boolean
     reason: string
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["blockedDate"]>
   composites: {}
 }
@@ -761,8 +873,12 @@ export interface Prisma__BlockedDateClient<T, Null = never, ExtArgs extends runt
  */
 export interface BlockedDateFieldRefs {
   readonly id: Prisma.FieldRef<"BlockedDate", 'Int'>
-  readonly blockedDate: Prisma.FieldRef<"BlockedDate", 'DateTime'>
+  readonly startAt: Prisma.FieldRef<"BlockedDate", 'DateTime'>
+  readonly endAt: Prisma.FieldRef<"BlockedDate", 'DateTime'>
+  readonly isFullDay: Prisma.FieldRef<"BlockedDate", 'Boolean'>
   readonly reason: Prisma.FieldRef<"BlockedDate", 'String'>
+  readonly createdAt: Prisma.FieldRef<"BlockedDate", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"BlockedDate", 'DateTime'>
 }
     
 

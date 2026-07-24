@@ -27,61 +27,65 @@ export type AggregateBookingAddon = {
 }
 
 export type BookingAddonAvgAggregateOutputType = {
+  bookingId: number | null
   addonId: number | null
-  priceAtBooking: number | null
+  addonPrice: number | null
 }
 
 export type BookingAddonSumAggregateOutputType = {
+  bookingId: number | null
   addonId: number | null
-  priceAtBooking: number | null
+  addonPrice: number | null
 }
 
 export type BookingAddonMinAggregateOutputType = {
-  bookingId: string | null
+  bookingId: number | null
   addonId: number | null
-  priceAtBooking: number | null
+  addonPrice: number | null
 }
 
 export type BookingAddonMaxAggregateOutputType = {
-  bookingId: string | null
+  bookingId: number | null
   addonId: number | null
-  priceAtBooking: number | null
+  addonPrice: number | null
 }
 
 export type BookingAddonCountAggregateOutputType = {
   bookingId: number
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
   _all: number
 }
 
 
 export type BookingAddonAvgAggregateInputType = {
+  bookingId?: true
   addonId?: true
-  priceAtBooking?: true
+  addonPrice?: true
 }
 
 export type BookingAddonSumAggregateInputType = {
+  bookingId?: true
   addonId?: true
-  priceAtBooking?: true
+  addonPrice?: true
 }
 
 export type BookingAddonMinAggregateInputType = {
   bookingId?: true
   addonId?: true
-  priceAtBooking?: true
+  addonPrice?: true
 }
 
 export type BookingAddonMaxAggregateInputType = {
   bookingId?: true
   addonId?: true
-  priceAtBooking?: true
+  addonPrice?: true
 }
 
 export type BookingAddonCountAggregateInputType = {
   bookingId?: true
   addonId?: true
-  priceAtBooking?: true
+  addonPrice?: true
   _all?: true
 }
 
@@ -172,9 +176,9 @@ export type BookingAddonGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 export type BookingAddonGroupByOutputType = {
-  bookingId: string
+  bookingId: number
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
   _count: BookingAddonCountAggregateOutputType | null
   _avg: BookingAddonAvgAggregateOutputType | null
   _sum: BookingAddonSumAggregateOutputType | null
@@ -201,19 +205,19 @@ export type BookingAddonWhereInput = {
   AND?: Prisma.BookingAddonWhereInput | Prisma.BookingAddonWhereInput[]
   OR?: Prisma.BookingAddonWhereInput[]
   NOT?: Prisma.BookingAddonWhereInput | Prisma.BookingAddonWhereInput[]
-  bookingId?: Prisma.StringFilter<"BookingAddon"> | string
+  bookingId?: Prisma.IntFilter<"BookingAddon"> | number
   addonId?: Prisma.IntFilter<"BookingAddon"> | number
-  priceAtBooking?: Prisma.IntFilter<"BookingAddon"> | number
+  addonPrice?: Prisma.IntFilter<"BookingAddon"> | number
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
-  addon?: Prisma.XOR<Prisma.AddonScalarRelationFilter, Prisma.AddonWhereInput>
+  adddon?: Prisma.XOR<Prisma.AddonScalarRelationFilter, Prisma.AddonWhereInput>
 }
 
 export type BookingAddonOrderByWithRelationInput = {
   bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
   booking?: Prisma.BookingOrderByWithRelationInput
-  addon?: Prisma.AddonOrderByWithRelationInput
+  adddon?: Prisma.AddonOrderByWithRelationInput
 }
 
 export type BookingAddonWhereUniqueInput = Prisma.AtLeast<{
@@ -221,17 +225,17 @@ export type BookingAddonWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BookingAddonWhereInput | Prisma.BookingAddonWhereInput[]
   OR?: Prisma.BookingAddonWhereInput[]
   NOT?: Prisma.BookingAddonWhereInput | Prisma.BookingAddonWhereInput[]
-  bookingId?: Prisma.StringFilter<"BookingAddon"> | string
+  bookingId?: Prisma.IntFilter<"BookingAddon"> | number
   addonId?: Prisma.IntFilter<"BookingAddon"> | number
-  priceAtBooking?: Prisma.IntFilter<"BookingAddon"> | number
+  addonPrice?: Prisma.IntFilter<"BookingAddon"> | number
   booking?: Prisma.XOR<Prisma.BookingScalarRelationFilter, Prisma.BookingWhereInput>
-  addon?: Prisma.XOR<Prisma.AddonScalarRelationFilter, Prisma.AddonWhereInput>
+  adddon?: Prisma.XOR<Prisma.AddonScalarRelationFilter, Prisma.AddonWhereInput>
 }, "bookingId_addonId">
 
 export type BookingAddonOrderByWithAggregationInput = {
   bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
   _count?: Prisma.BookingAddonCountOrderByAggregateInput
   _avg?: Prisma.BookingAddonAvgOrderByAggregateInput
   _max?: Prisma.BookingAddonMaxOrderByAggregateInput
@@ -243,49 +247,49 @@ export type BookingAddonScalarWhereWithAggregatesInput = {
   AND?: Prisma.BookingAddonScalarWhereWithAggregatesInput | Prisma.BookingAddonScalarWhereWithAggregatesInput[]
   OR?: Prisma.BookingAddonScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BookingAddonScalarWhereWithAggregatesInput | Prisma.BookingAddonScalarWhereWithAggregatesInput[]
-  bookingId?: Prisma.StringWithAggregatesFilter<"BookingAddon"> | string
+  bookingId?: Prisma.IntWithAggregatesFilter<"BookingAddon"> | number
   addonId?: Prisma.IntWithAggregatesFilter<"BookingAddon"> | number
-  priceAtBooking?: Prisma.IntWithAggregatesFilter<"BookingAddon"> | number
+  addonPrice?: Prisma.IntWithAggregatesFilter<"BookingAddon"> | number
 }
 
 export type BookingAddonCreateInput = {
-  priceAtBooking: number
+  addonPrice: number
   booking: Prisma.BookingCreateNestedOneWithoutBookingAddonsInput
-  addon: Prisma.AddonCreateNestedOneWithoutBookingAddonsInput
+  adddon: Prisma.AddonCreateNestedOneWithoutBookingAddonsInput
 }
 
 export type BookingAddonUncheckedCreateInput = {
-  bookingId: string
+  bookingId: number
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
 }
 
 export type BookingAddonUpdateInput = {
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
   booking?: Prisma.BookingUpdateOneRequiredWithoutBookingAddonsNestedInput
-  addon?: Prisma.AddonUpdateOneRequiredWithoutBookingAddonsNestedInput
+  adddon?: Prisma.AddonUpdateOneRequiredWithoutBookingAddonsNestedInput
 }
 
 export type BookingAddonUncheckedUpdateInput = {
-  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingId?: Prisma.IntFieldUpdateOperationsInput | number
   addonId?: Prisma.IntFieldUpdateOperationsInput | number
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BookingAddonCreateManyInput = {
-  bookingId: string
+  bookingId: number
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
 }
 
 export type BookingAddonUpdateManyMutationInput = {
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BookingAddonUncheckedUpdateManyInput = {
-  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookingId?: Prisma.IntFieldUpdateOperationsInput | number
   addonId?: Prisma.IntFieldUpdateOperationsInput | number
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BookingAddonListRelationFilter = {
@@ -299,36 +303,80 @@ export type BookingAddonOrderByRelationAggregateInput = {
 }
 
 export type BookingAddonBookingIdAddonIdCompoundUniqueInput = {
-  bookingId: string
+  bookingId: number
   addonId: number
 }
 
 export type BookingAddonCountOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
 }
 
 export type BookingAddonAvgOrderByAggregateInput = {
+  bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
 }
 
 export type BookingAddonMaxOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
 }
 
 export type BookingAddonMinOrderByAggregateInput = {
   bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
 }
 
 export type BookingAddonSumOrderByAggregateInput = {
+  bookingId?: Prisma.SortOrder
   addonId?: Prisma.SortOrder
-  priceAtBooking?: Prisma.SortOrder
+  addonPrice?: Prisma.SortOrder
+}
+
+export type BookingAddonCreateNestedManyWithoutAdddonInput = {
+  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput> | Prisma.BookingAddonCreateWithoutAdddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAdddonInput[]
+  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAdddonInput | Prisma.BookingAddonCreateOrConnectWithoutAdddonInput[]
+  createMany?: Prisma.BookingAddonCreateManyAdddonInputEnvelope
+  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+}
+
+export type BookingAddonUncheckedCreateNestedManyWithoutAdddonInput = {
+  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput> | Prisma.BookingAddonCreateWithoutAdddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAdddonInput[]
+  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAdddonInput | Prisma.BookingAddonCreateOrConnectWithoutAdddonInput[]
+  createMany?: Prisma.BookingAddonCreateManyAdddonInputEnvelope
+  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+}
+
+export type BookingAddonUpdateManyWithoutAdddonNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput> | Prisma.BookingAddonCreateWithoutAdddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAdddonInput[]
+  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAdddonInput | Prisma.BookingAddonCreateOrConnectWithoutAdddonInput[]
+  upsert?: Prisma.BookingAddonUpsertWithWhereUniqueWithoutAdddonInput | Prisma.BookingAddonUpsertWithWhereUniqueWithoutAdddonInput[]
+  createMany?: Prisma.BookingAddonCreateManyAdddonInputEnvelope
+  set?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  disconnect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  delete?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  update?: Prisma.BookingAddonUpdateWithWhereUniqueWithoutAdddonInput | Prisma.BookingAddonUpdateWithWhereUniqueWithoutAdddonInput[]
+  updateMany?: Prisma.BookingAddonUpdateManyWithWhereWithoutAdddonInput | Prisma.BookingAddonUpdateManyWithWhereWithoutAdddonInput[]
+  deleteMany?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
+}
+
+export type BookingAddonUncheckedUpdateManyWithoutAdddonNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput> | Prisma.BookingAddonCreateWithoutAdddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAdddonInput[]
+  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAdddonInput | Prisma.BookingAddonCreateOrConnectWithoutAdddonInput[]
+  upsert?: Prisma.BookingAddonUpsertWithWhereUniqueWithoutAdddonInput | Prisma.BookingAddonUpsertWithWhereUniqueWithoutAdddonInput[]
+  createMany?: Prisma.BookingAddonCreateManyAdddonInputEnvelope
+  set?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  disconnect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  delete?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+  update?: Prisma.BookingAddonUpdateWithWhereUniqueWithoutAdddonInput | Prisma.BookingAddonUpdateWithWhereUniqueWithoutAdddonInput[]
+  updateMany?: Prisma.BookingAddonUpdateManyWithWhereWithoutAdddonInput | Prisma.BookingAddonUpdateManyWithWhereWithoutAdddonInput[]
+  deleteMany?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
 }
 
 export type BookingAddonCreateNestedManyWithoutBookingInput = {
@@ -373,56 +421,59 @@ export type BookingAddonUncheckedUpdateManyWithoutBookingNestedInput = {
   deleteMany?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
 }
 
-export type BookingAddonCreateNestedManyWithoutAddonInput = {
-  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput> | Prisma.BookingAddonCreateWithoutAddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAddonInput[]
-  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAddonInput | Prisma.BookingAddonCreateOrConnectWithoutAddonInput[]
-  createMany?: Prisma.BookingAddonCreateManyAddonInputEnvelope
-  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+export type BookingAddonCreateWithoutAdddonInput = {
+  addonPrice: number
+  booking: Prisma.BookingCreateNestedOneWithoutBookingAddonsInput
 }
 
-export type BookingAddonUncheckedCreateNestedManyWithoutAddonInput = {
-  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput> | Prisma.BookingAddonCreateWithoutAddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAddonInput[]
-  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAddonInput | Prisma.BookingAddonCreateOrConnectWithoutAddonInput[]
-  createMany?: Prisma.BookingAddonCreateManyAddonInputEnvelope
-  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
+export type BookingAddonUncheckedCreateWithoutAdddonInput = {
+  bookingId: number
+  addonPrice: number
 }
 
-export type BookingAddonUpdateManyWithoutAddonNestedInput = {
-  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput> | Prisma.BookingAddonCreateWithoutAddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAddonInput[]
-  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAddonInput | Prisma.BookingAddonCreateOrConnectWithoutAddonInput[]
-  upsert?: Prisma.BookingAddonUpsertWithWhereUniqueWithoutAddonInput | Prisma.BookingAddonUpsertWithWhereUniqueWithoutAddonInput[]
-  createMany?: Prisma.BookingAddonCreateManyAddonInputEnvelope
-  set?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  disconnect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  delete?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  update?: Prisma.BookingAddonUpdateWithWhereUniqueWithoutAddonInput | Prisma.BookingAddonUpdateWithWhereUniqueWithoutAddonInput[]
-  updateMany?: Prisma.BookingAddonUpdateManyWithWhereWithoutAddonInput | Prisma.BookingAddonUpdateManyWithWhereWithoutAddonInput[]
-  deleteMany?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
+export type BookingAddonCreateOrConnectWithoutAdddonInput = {
+  where: Prisma.BookingAddonWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput>
 }
 
-export type BookingAddonUncheckedUpdateManyWithoutAddonNestedInput = {
-  create?: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput> | Prisma.BookingAddonCreateWithoutAddonInput[] | Prisma.BookingAddonUncheckedCreateWithoutAddonInput[]
-  connectOrCreate?: Prisma.BookingAddonCreateOrConnectWithoutAddonInput | Prisma.BookingAddonCreateOrConnectWithoutAddonInput[]
-  upsert?: Prisma.BookingAddonUpsertWithWhereUniqueWithoutAddonInput | Prisma.BookingAddonUpsertWithWhereUniqueWithoutAddonInput[]
-  createMany?: Prisma.BookingAddonCreateManyAddonInputEnvelope
-  set?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  disconnect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  delete?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  connect?: Prisma.BookingAddonWhereUniqueInput | Prisma.BookingAddonWhereUniqueInput[]
-  update?: Prisma.BookingAddonUpdateWithWhereUniqueWithoutAddonInput | Prisma.BookingAddonUpdateWithWhereUniqueWithoutAddonInput[]
-  updateMany?: Prisma.BookingAddonUpdateManyWithWhereWithoutAddonInput | Prisma.BookingAddonUpdateManyWithWhereWithoutAddonInput[]
-  deleteMany?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
+export type BookingAddonCreateManyAdddonInputEnvelope = {
+  data: Prisma.BookingAddonCreateManyAdddonInput | Prisma.BookingAddonCreateManyAdddonInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookingAddonUpsertWithWhereUniqueWithoutAdddonInput = {
+  where: Prisma.BookingAddonWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookingAddonUpdateWithoutAdddonInput, Prisma.BookingAddonUncheckedUpdateWithoutAdddonInput>
+  create: Prisma.XOR<Prisma.BookingAddonCreateWithoutAdddonInput, Prisma.BookingAddonUncheckedCreateWithoutAdddonInput>
+}
+
+export type BookingAddonUpdateWithWhereUniqueWithoutAdddonInput = {
+  where: Prisma.BookingAddonWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookingAddonUpdateWithoutAdddonInput, Prisma.BookingAddonUncheckedUpdateWithoutAdddonInput>
+}
+
+export type BookingAddonUpdateManyWithWhereWithoutAdddonInput = {
+  where: Prisma.BookingAddonScalarWhereInput
+  data: Prisma.XOR<Prisma.BookingAddonUpdateManyMutationInput, Prisma.BookingAddonUncheckedUpdateManyWithoutAdddonInput>
+}
+
+export type BookingAddonScalarWhereInput = {
+  AND?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
+  OR?: Prisma.BookingAddonScalarWhereInput[]
+  NOT?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
+  bookingId?: Prisma.IntFilter<"BookingAddon"> | number
+  addonId?: Prisma.IntFilter<"BookingAddon"> | number
+  addonPrice?: Prisma.IntFilter<"BookingAddon"> | number
 }
 
 export type BookingAddonCreateWithoutBookingInput = {
-  priceAtBooking: number
-  addon: Prisma.AddonCreateNestedOneWithoutBookingAddonsInput
+  addonPrice: number
+  adddon: Prisma.AddonCreateNestedOneWithoutBookingAddonsInput
 }
 
 export type BookingAddonUncheckedCreateWithoutBookingInput = {
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
 }
 
 export type BookingAddonCreateOrConnectWithoutBookingInput = {
@@ -451,89 +502,44 @@ export type BookingAddonUpdateManyWithWhereWithoutBookingInput = {
   data: Prisma.XOR<Prisma.BookingAddonUpdateManyMutationInput, Prisma.BookingAddonUncheckedUpdateManyWithoutBookingInput>
 }
 
-export type BookingAddonScalarWhereInput = {
-  AND?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
-  OR?: Prisma.BookingAddonScalarWhereInput[]
-  NOT?: Prisma.BookingAddonScalarWhereInput | Prisma.BookingAddonScalarWhereInput[]
-  bookingId?: Prisma.StringFilter<"BookingAddon"> | string
-  addonId?: Prisma.IntFilter<"BookingAddon"> | number
-  priceAtBooking?: Prisma.IntFilter<"BookingAddon"> | number
+export type BookingAddonCreateManyAdddonInput = {
+  bookingId: number
+  addonPrice: number
 }
 
-export type BookingAddonCreateWithoutAddonInput = {
-  priceAtBooking: number
-  booking: Prisma.BookingCreateNestedOneWithoutBookingAddonsInput
+export type BookingAddonUpdateWithoutAdddonInput = {
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
+  booking?: Prisma.BookingUpdateOneRequiredWithoutBookingAddonsNestedInput
 }
 
-export type BookingAddonUncheckedCreateWithoutAddonInput = {
-  bookingId: string
-  priceAtBooking: number
+export type BookingAddonUncheckedUpdateWithoutAdddonInput = {
+  bookingId?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type BookingAddonCreateOrConnectWithoutAddonInput = {
-  where: Prisma.BookingAddonWhereUniqueInput
-  create: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput>
-}
-
-export type BookingAddonCreateManyAddonInputEnvelope = {
-  data: Prisma.BookingAddonCreateManyAddonInput | Prisma.BookingAddonCreateManyAddonInput[]
-  skipDuplicates?: boolean
-}
-
-export type BookingAddonUpsertWithWhereUniqueWithoutAddonInput = {
-  where: Prisma.BookingAddonWhereUniqueInput
-  update: Prisma.XOR<Prisma.BookingAddonUpdateWithoutAddonInput, Prisma.BookingAddonUncheckedUpdateWithoutAddonInput>
-  create: Prisma.XOR<Prisma.BookingAddonCreateWithoutAddonInput, Prisma.BookingAddonUncheckedCreateWithoutAddonInput>
-}
-
-export type BookingAddonUpdateWithWhereUniqueWithoutAddonInput = {
-  where: Prisma.BookingAddonWhereUniqueInput
-  data: Prisma.XOR<Prisma.BookingAddonUpdateWithoutAddonInput, Prisma.BookingAddonUncheckedUpdateWithoutAddonInput>
-}
-
-export type BookingAddonUpdateManyWithWhereWithoutAddonInput = {
-  where: Prisma.BookingAddonScalarWhereInput
-  data: Prisma.XOR<Prisma.BookingAddonUpdateManyMutationInput, Prisma.BookingAddonUncheckedUpdateManyWithoutAddonInput>
+export type BookingAddonUncheckedUpdateManyWithoutAdddonInput = {
+  bookingId?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BookingAddonCreateManyBookingInput = {
   addonId: number
-  priceAtBooking: number
+  addonPrice: number
 }
 
 export type BookingAddonUpdateWithoutBookingInput = {
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
-  addon?: Prisma.AddonUpdateOneRequiredWithoutBookingAddonsNestedInput
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
+  adddon?: Prisma.AddonUpdateOneRequiredWithoutBookingAddonsNestedInput
 }
 
 export type BookingAddonUncheckedUpdateWithoutBookingInput = {
   addonId?: Prisma.IntFieldUpdateOperationsInput | number
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BookingAddonUncheckedUpdateManyWithoutBookingInput = {
   addonId?: Prisma.IntFieldUpdateOperationsInput | number
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type BookingAddonCreateManyAddonInput = {
-  bookingId: string
-  priceAtBooking: number
-}
-
-export type BookingAddonUpdateWithoutAddonInput = {
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
-  booking?: Prisma.BookingUpdateOneRequiredWithoutBookingAddonsNestedInput
-}
-
-export type BookingAddonUncheckedUpdateWithoutAddonInput = {
-  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type BookingAddonUncheckedUpdateManyWithoutAddonInput = {
-  bookingId?: Prisma.StringFieldUpdateOperationsInput | string
-  priceAtBooking?: Prisma.IntFieldUpdateOperationsInput | number
+  addonPrice?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -541,57 +547,57 @@ export type BookingAddonUncheckedUpdateManyWithoutAddonInput = {
 export type BookingAddonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   bookingId?: boolean
   addonId?: boolean
-  priceAtBooking?: boolean
+  addonPrice?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAddon"]>
 
 export type BookingAddonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   bookingId?: boolean
   addonId?: boolean
-  priceAtBooking?: boolean
+  addonPrice?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAddon"]>
 
 export type BookingAddonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   bookingId?: boolean
   addonId?: boolean
-  priceAtBooking?: boolean
+  addonPrice?: boolean
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bookingAddon"]>
 
 export type BookingAddonSelectScalar = {
   bookingId?: boolean
   addonId?: boolean
-  priceAtBooking?: boolean
+  addonPrice?: boolean
 }
 
-export type BookingAddonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"bookingId" | "addonId" | "priceAtBooking", ExtArgs["result"]["bookingAddon"]>
+export type BookingAddonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"bookingId" | "addonId" | "addonPrice", ExtArgs["result"]["bookingAddon"]>
 export type BookingAddonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }
 export type BookingAddonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }
 export type BookingAddonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.BookingDefaultArgs<ExtArgs>
-  addon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
+  adddon?: boolean | Prisma.AddonDefaultArgs<ExtArgs>
 }
 
 export type $BookingAddonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BookingAddon"
   objects: {
     booking: Prisma.$BookingPayload<ExtArgs>
-    addon: Prisma.$AddonPayload<ExtArgs>
+    adddon: Prisma.$AddonPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    bookingId: string
+    bookingId: number
     addonId: number
-    priceAtBooking: number
+    addonPrice: number
   }, ExtArgs["result"]["bookingAddon"]>
   composites: {}
 }
@@ -987,7 +993,7 @@ readonly fields: BookingAddonFieldRefs;
 export interface Prisma__BookingAddonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   booking<T extends Prisma.BookingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookingDefaultArgs<ExtArgs>>): Prisma.Prisma__BookingClient<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  addon<T extends Prisma.AddonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AddonDefaultArgs<ExtArgs>>): Prisma.Prisma__AddonClient<runtime.Types.Result.GetResult<Prisma.$AddonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  adddon<T extends Prisma.AddonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AddonDefaultArgs<ExtArgs>>): Prisma.Prisma__AddonClient<runtime.Types.Result.GetResult<Prisma.$AddonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1017,9 +1023,9 @@ export interface Prisma__BookingAddonClient<T, Null = never, ExtArgs extends run
  * Fields of the BookingAddon model
  */
 export interface BookingAddonFieldRefs {
-  readonly bookingId: Prisma.FieldRef<"BookingAddon", 'String'>
+  readonly bookingId: Prisma.FieldRef<"BookingAddon", 'Int'>
   readonly addonId: Prisma.FieldRef<"BookingAddon", 'Int'>
-  readonly priceAtBooking: Prisma.FieldRef<"BookingAddon", 'Int'>
+  readonly addonPrice: Prisma.FieldRef<"BookingAddon", 'Int'>
 }
     
 

@@ -9,26 +9,8 @@
 * 🟢 You can import this file directly.
 */
 
-export const BookingStatus = {
-  PENDING: 'PENDING',
-  DP_PAID: 'DP_PAID',
-  PAID: 'PAID'
+export const UserRole = {
+  ADMIN: 'ADMIN'
 } as const
 
-export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]
-
-
-export const PaymentType = {
-  DP: 'DP',
-  LUNAS: 'LUNAS'
-} as const
-
-export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType]
-
-
-export const PaymentStatus = {
-  PENDING: 'PENDING',
-  SUCCESS: 'SUCCESS'
-} as const
-
-export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]

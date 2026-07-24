@@ -12,102 +12,115 @@ datasource db {
   provider = "postgresql"
 }
 
-model Portofolio {
-  id          Int      @id @default(autoincrement())
-  title       String
-  category    String
-  imageBefore String
-  imageAfter  String
-  createdAt  DateTime @default(now())
+enum UserRole {
+  ADMIN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String   @unique
+  password  String
+  role      UserRole
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model BlockedDate {
-  id          Int      @id @default(autoincrement())
-  blockedDate DateTime
-  reason      String
+  id        Int      @id @default(autoincrement())
+  startAt   DateTime
+  endAt     DateTime
+  isFullDay Boolean
+  reason    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-enum BookingStatus {
-  PENDING
-  DP_PAID
-  PAID
+model PortofolioCategory {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  slug        String
+  portofolios Portofolio[]
+  createdAt   DateTime     @default(now())
+  updateAt    DateTime     @updatedAt
 }
-model Booking {
-  id            String @id @default(uuid())
-  customer      Customer @relation(fields: [customerId], references: [id])
-  customerId    String
-  service       Service @relation(fields: [serviceId], references: [id])
-  serviceId     Int
-  eventDate     DateTime
-  venueAddress  String
-  status        BookingStatus @default(PENDING)
-  totalPrice    Int
-  createdAt     DateTime @default(now())
-  payments      Payment[]
-  reviews       Review[]
-  bookingAddons BookingAddon[]
+
+model Portofolio {
+  id                Int                @id @default(autoincrement())
+  portofolioCategoy PortofolioCategory @relation(fields: [categoryId], references: [id])
+  categoryId        Int
+  title             String
+  description       String
+  beforeImage       String
+  afterImage        String
+  isPublished       Boolean
+  createdAt         DateTime           @default(now())
+  updateAt          DateTime           @updatedAt
 }
 
 model Service {
-  id Int @id @default(autoincrement())
-  bookings  Booking[]
-  name      String
-  category  String
-  basePrice Int
-  isActive  Boolean @default(true)
-}
-
-model Customer {
-  id              String @id @default(uuid())
-  bookings        Booking[]
-  name            String
-  whatsappNumber  String
-  createdAt       DateTime @default(now())
-}
-
-enum PaymentType {
-  DP
-  LUNAS
-}
-enum PaymentStatus {
-  PENDING
-  SUCCESS
-}
-model Payment {
-  id            String @id @default(uuid())
-  booking       Booking @relation(fields: [bookingId], references: [id])
-  bookingId     String
-  paymentType   PaymentType
-  amount        Int
-  paymentMethod String
-  gatewayRef    String
-  status        PaymentStatus
-  paidAt        DateTime?
-}
-
-model Review {
-  id          Int @id @default(autoincrement())
-  booking     Booking @relation(fields: [bookingId], references: [id])
-  bookingId   String @unique
-  rating      Int
-  comment     String? @db.Text
-  isApproved  Boolean @default(false)
-}
-
-model BookingAddon {
-  booking Booking @relation(fields: [bookingId], references: [id])
-  bookingId       String
-  addon           Addon @relation(fields: [addonId], references: [id])
-  addonId         Int
-  priceAtBooking  Int
-
-  // [DIUBAH] Menggunakan Composite Primary Key agar 1 booking bisa banyak addon
-  @@id([bookingId, addonId])
+  id            Int            @id @default(autoincrement())
+  name          String
+  description   String
+  basePrice     Int
+  duration      Int
+  isActive      Boolean
+  serviceAddons ServiceAddon[]
+  bookings      Booking[]
+  createdAt     DateTime       @default(now())
+  updateAt      DateTime       @updatedAt
 }
 
 model Addon {
-  id            Int @id @default(autoincrement())
-  bookingAddons BookingAddon[]
+  id            Int            @id @default(autoincrement())
   name          String
+  description   String
   price         Int
+  isActive      Boolean
+  serviceAddons ServiceAddon[]
+  bookingAddons BookingAddon[]
+  createdAt     DateTime       @default(now())
+  updateAt      DateTime       @updatedAt
 }
+
+model ServiceAddon {
+  service   Service @relation(fields: [serviceId], references: [id])
+  serviceId Int
+  addon     Addon   @relation(fields: [addonId], references: [id])
+  addonId   Int
+
+  @@id([serviceId, addonId])
+}
+
+model Booking {
+  id                Int            @id @default(autoincrement())
+  createdAt         DateTime       @default(now())
+  customerName      String
+  customerPhone     String
+  customerInstagram String
+  service           Service        @relation(fields: [serviceId], references: [id])
+  serviceId         Int
+  startAt           DateTime
+  endAt             DateTime
+  location          String
+  notes             String
+  servicePrice      Int
+  addonPrice        Int
+  travelFee         Int?
+  discount          Int
+  grandTotal        Int
+  bookingAddons     BookingAddon[]
+  status            String
+  updateAt          DateTime       @updatedAt
+}
+
+model BookingAddon {
+  booking    Booking @relation(fields: [bookingId], references: [id])
+  bookingId  Int
+  adddon     Addon   @relation(fields: [addonId], references: [id])
+  addonId    Int
+  addonPrice Int
+
+  @@id([bookingId, addonId])
+}
+

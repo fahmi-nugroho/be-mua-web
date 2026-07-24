@@ -51,15 +51,15 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Portofolio: 'Portofolio',
+  User: 'User',
   BlockedDate: 'BlockedDate',
-  Booking: 'Booking',
+  PortofolioCategory: 'PortofolioCategory',
+  Portofolio: 'Portofolio',
   Service: 'Service',
-  Customer: 'Customer',
-  Payment: 'Payment',
-  Review: 'Review',
-  BookingAddon: 'BookingAddon',
-  Addon: 'Addon'
+  Addon: 'Addon',
+  ServiceAddon: 'ServiceAddon',
+  Booking: 'Booking',
+  BookingAddon: 'BookingAddon'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -78,103 +78,123 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const PortofolioScalarFieldEnum = {
+export const UserScalarFieldEnum = {
   id: 'id',
-  title: 'title',
-  category: 'category',
-  imageBefore: 'imageBefore',
-  imageAfter: 'imageAfter',
-  createdAt: 'createdAt'
+  fullName: 'fullName',
+  email: 'email',
+  password: 'password',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type PortofolioScalarFieldEnum = (typeof PortofolioScalarFieldEnum)[keyof typeof PortofolioScalarFieldEnum]
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
 export const BlockedDateScalarFieldEnum = {
   id: 'id',
-  blockedDate: 'blockedDate',
-  reason: 'reason'
+  startAt: 'startAt',
+  endAt: 'endAt',
+  isFullDay: 'isFullDay',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type BlockedDateScalarFieldEnum = (typeof BlockedDateScalarFieldEnum)[keyof typeof BlockedDateScalarFieldEnum]
 
 
-export const BookingScalarFieldEnum = {
+export const PortofolioCategoryScalarFieldEnum = {
   id: 'id',
-  customerId: 'customerId',
-  serviceId: 'serviceId',
-  eventDate: 'eventDate',
-  venueAddress: 'venueAddress',
-  status: 'status',
-  totalPrice: 'totalPrice',
-  createdAt: 'createdAt'
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updateAt: 'updateAt'
 } as const
 
-export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
+export type PortofolioCategoryScalarFieldEnum = (typeof PortofolioCategoryScalarFieldEnum)[keyof typeof PortofolioCategoryScalarFieldEnum]
+
+
+export const PortofolioScalarFieldEnum = {
+  id: 'id',
+  categoryId: 'categoryId',
+  title: 'title',
+  description: 'description',
+  beforeImage: 'beforeImage',
+  afterImage: 'afterImage',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updateAt: 'updateAt'
+} as const
+
+export type PortofolioScalarFieldEnum = (typeof PortofolioScalarFieldEnum)[keyof typeof PortofolioScalarFieldEnum]
 
 
 export const ServiceScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  category: 'category',
+  description: 'description',
   basePrice: 'basePrice',
-  isActive: 'isActive'
+  duration: 'duration',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updateAt: 'updateAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
 
 
-export const CustomerScalarFieldEnum = {
+export const AddonScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  whatsappNumber: 'whatsappNumber',
-  createdAt: 'createdAt'
+  description: 'description',
+  price: 'price',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updateAt: 'updateAt'
 } as const
 
-export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+export type AddonScalarFieldEnum = (typeof AddonScalarFieldEnum)[keyof typeof AddonScalarFieldEnum]
 
 
-export const PaymentScalarFieldEnum = {
+export const ServiceAddonScalarFieldEnum = {
+  serviceId: 'serviceId',
+  addonId: 'addonId'
+} as const
+
+export type ServiceAddonScalarFieldEnum = (typeof ServiceAddonScalarFieldEnum)[keyof typeof ServiceAddonScalarFieldEnum]
+
+
+export const BookingScalarFieldEnum = {
   id: 'id',
-  bookingId: 'bookingId',
-  paymentType: 'paymentType',
-  amount: 'amount',
-  paymentMethod: 'paymentMethod',
-  gatewayRef: 'gatewayRef',
+  createdAt: 'createdAt',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  customerInstagram: 'customerInstagram',
+  serviceId: 'serviceId',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  location: 'location',
+  notes: 'notes',
+  servicePrice: 'servicePrice',
+  addonPrice: 'addonPrice',
+  travelFee: 'travelFee',
+  discount: 'discount',
+  grandTotal: 'grandTotal',
   status: 'status',
-  paidAt: 'paidAt'
+  updateAt: 'updateAt'
 } as const
 
-export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
-
-
-export const ReviewScalarFieldEnum = {
-  id: 'id',
-  bookingId: 'bookingId',
-  rating: 'rating',
-  comment: 'comment',
-  isApproved: 'isApproved'
-} as const
-
-export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
 
 
 export const BookingAddonScalarFieldEnum = {
   bookingId: 'bookingId',
   addonId: 'addonId',
-  priceAtBooking: 'priceAtBooking'
+  addonPrice: 'addonPrice'
 } as const
 
 export type BookingAddonScalarFieldEnum = (typeof BookingAddonScalarFieldEnum)[keyof typeof BookingAddonScalarFieldEnum]
-
-
-export const AddonScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  price: 'price'
-} as const
-
-export type AddonScalarFieldEnum = (typeof AddonScalarFieldEnum)[keyof typeof AddonScalarFieldEnum]
 
 
 export const SortOrder = {

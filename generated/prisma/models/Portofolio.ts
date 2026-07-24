@@ -28,74 +28,96 @@ export type AggregatePortofolio = {
 
 export type PortofolioAvgAggregateOutputType = {
   id: number | null
+  categoryId: number | null
 }
 
 export type PortofolioSumAggregateOutputType = {
   id: number | null
+  categoryId: number | null
 }
 
 export type PortofolioMinAggregateOutputType = {
   id: number | null
+  categoryId: number | null
   title: string | null
-  category: string | null
-  imageBefore: string | null
-  imageAfter: string | null
+  description: string | null
+  beforeImage: string | null
+  afterImage: string | null
+  isPublished: boolean | null
   createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type PortofolioMaxAggregateOutputType = {
   id: number | null
+  categoryId: number | null
   title: string | null
-  category: string | null
-  imageBefore: string | null
-  imageAfter: string | null
+  description: string | null
+  beforeImage: string | null
+  afterImage: string | null
+  isPublished: boolean | null
   createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type PortofolioCountAggregateOutputType = {
   id: number
+  categoryId: number
   title: number
-  category: number
-  imageBefore: number
-  imageAfter: number
+  description: number
+  beforeImage: number
+  afterImage: number
+  isPublished: number
   createdAt: number
+  updateAt: number
   _all: number
 }
 
 
 export type PortofolioAvgAggregateInputType = {
   id?: true
+  categoryId?: true
 }
 
 export type PortofolioSumAggregateInputType = {
   id?: true
+  categoryId?: true
 }
 
 export type PortofolioMinAggregateInputType = {
   id?: true
+  categoryId?: true
   title?: true
-  category?: true
-  imageBefore?: true
-  imageAfter?: true
+  description?: true
+  beforeImage?: true
+  afterImage?: true
+  isPublished?: true
   createdAt?: true
+  updateAt?: true
 }
 
 export type PortofolioMaxAggregateInputType = {
   id?: true
+  categoryId?: true
   title?: true
-  category?: true
-  imageBefore?: true
-  imageAfter?: true
+  description?: true
+  beforeImage?: true
+  afterImage?: true
+  isPublished?: true
   createdAt?: true
+  updateAt?: true
 }
 
 export type PortofolioCountAggregateInputType = {
   id?: true
+  categoryId?: true
   title?: true
-  category?: true
-  imageBefore?: true
-  imageAfter?: true
+  description?: true
+  beforeImage?: true
+  afterImage?: true
+  isPublished?: true
   createdAt?: true
+  updateAt?: true
   _all?: true
 }
 
@@ -187,11 +209,14 @@ export type PortofolioGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type PortofolioGroupByOutputType = {
   id: number
+  categoryId: number
   title: string
-  category: string
-  imageBefore: string
-  imageAfter: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
   createdAt: Date
+  updateAt: Date
   _count: PortofolioCountAggregateOutputType | null
   _avg: PortofolioAvgAggregateOutputType | null
   _sum: PortofolioSumAggregateOutputType | null
@@ -219,20 +244,28 @@ export type PortofolioWhereInput = {
   OR?: Prisma.PortofolioWhereInput[]
   NOT?: Prisma.PortofolioWhereInput | Prisma.PortofolioWhereInput[]
   id?: Prisma.IntFilter<"Portofolio"> | number
+  categoryId?: Prisma.IntFilter<"Portofolio"> | number
   title?: Prisma.StringFilter<"Portofolio"> | string
-  category?: Prisma.StringFilter<"Portofolio"> | string
-  imageBefore?: Prisma.StringFilter<"Portofolio"> | string
-  imageAfter?: Prisma.StringFilter<"Portofolio"> | string
+  description?: Prisma.StringFilter<"Portofolio"> | string
+  beforeImage?: Prisma.StringFilter<"Portofolio"> | string
+  afterImage?: Prisma.StringFilter<"Portofolio"> | string
+  isPublished?: Prisma.BoolFilter<"Portofolio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+  portofolioCategoy?: Prisma.XOR<Prisma.PortofolioCategoryScalarRelationFilter, Prisma.PortofolioCategoryWhereInput>
 }
 
 export type PortofolioOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  imageBefore?: Prisma.SortOrder
-  imageAfter?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  beforeImage?: Prisma.SortOrder
+  afterImage?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+  portofolioCategoy?: Prisma.PortofolioCategoryOrderByWithRelationInput
 }
 
 export type PortofolioWhereUniqueInput = Prisma.AtLeast<{
@@ -240,20 +273,27 @@ export type PortofolioWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PortofolioWhereInput | Prisma.PortofolioWhereInput[]
   OR?: Prisma.PortofolioWhereInput[]
   NOT?: Prisma.PortofolioWhereInput | Prisma.PortofolioWhereInput[]
+  categoryId?: Prisma.IntFilter<"Portofolio"> | number
   title?: Prisma.StringFilter<"Portofolio"> | string
-  category?: Prisma.StringFilter<"Portofolio"> | string
-  imageBefore?: Prisma.StringFilter<"Portofolio"> | string
-  imageAfter?: Prisma.StringFilter<"Portofolio"> | string
+  description?: Prisma.StringFilter<"Portofolio"> | string
+  beforeImage?: Prisma.StringFilter<"Portofolio"> | string
+  afterImage?: Prisma.StringFilter<"Portofolio"> | string
+  isPublished?: Prisma.BoolFilter<"Portofolio"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+  portofolioCategoy?: Prisma.XOR<Prisma.PortofolioCategoryScalarRelationFilter, Prisma.PortofolioCategoryWhereInput>
 }, "id">
 
 export type PortofolioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  imageBefore?: Prisma.SortOrder
-  imageAfter?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  beforeImage?: Prisma.SortOrder
+  afterImage?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
   _count?: Prisma.PortofolioCountOrderByAggregateInput
   _avg?: Prisma.PortofolioAvgOrderByAggregateInput
   _max?: Prisma.PortofolioMaxOrderByAggregateInput
@@ -266,174 +306,378 @@ export type PortofolioScalarWhereWithAggregatesInput = {
   OR?: Prisma.PortofolioScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PortofolioScalarWhereWithAggregatesInput | Prisma.PortofolioScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Portofolio"> | number
+  categoryId?: Prisma.IntWithAggregatesFilter<"Portofolio"> | number
   title?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
-  category?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
-  imageBefore?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
-  imageAfter?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
+  description?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
+  beforeImage?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
+  afterImage?: Prisma.StringWithAggregatesFilter<"Portofolio"> | string
+  isPublished?: Prisma.BoolWithAggregatesFilter<"Portofolio"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Portofolio"> | Date | string
+  updateAt?: Prisma.DateTimeWithAggregatesFilter<"Portofolio"> | Date | string
 }
 
 export type PortofolioCreateInput = {
   title: string
-  category: string
-  imageBefore: string
-  imageAfter: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
   createdAt?: Date | string
+  updateAt?: Date | string
+  portofolioCategoy: Prisma.PortofolioCategoryCreateNestedOneWithoutPortofoliosInput
 }
 
 export type PortofolioUncheckedCreateInput = {
   id?: number
+  categoryId: number
   title: string
-  category: string
-  imageBefore: string
-  imageAfter: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
   createdAt?: Date | string
+  updateAt?: Date | string
 }
 
 export type PortofolioUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  imageBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  imageAfter?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  portofolioCategoy?: Prisma.PortofolioCategoryUpdateOneRequiredWithoutPortofoliosNestedInput
 }
 
 export type PortofolioUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  imageBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  imageAfter?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PortofolioCreateManyInput = {
   id?: number
+  categoryId: number
   title: string
-  category: string
-  imageBefore: string
-  imageAfter: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
   createdAt?: Date | string
+  updateAt?: Date | string
 }
 
 export type PortofolioUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  imageBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  imageAfter?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PortofolioUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  imageBefore?: Prisma.StringFieldUpdateOperationsInput | string
-  imageAfter?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PortofolioListRelationFilter = {
+  every?: Prisma.PortofolioWhereInput
+  some?: Prisma.PortofolioWhereInput
+  none?: Prisma.PortofolioWhereInput
+}
+
+export type PortofolioOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type PortofolioCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  imageBefore?: Prisma.SortOrder
-  imageAfter?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  beforeImage?: Prisma.SortOrder
+  afterImage?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type PortofolioAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
 export type PortofolioMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  imageBefore?: Prisma.SortOrder
-  imageAfter?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  beforeImage?: Prisma.SortOrder
+  afterImage?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type PortofolioMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  category?: Prisma.SortOrder
-  imageBefore?: Prisma.SortOrder
-  imageAfter?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  beforeImage?: Prisma.SortOrder
+  afterImage?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type PortofolioSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type PortofolioCreateNestedManyWithoutPortofolioCategoyInput = {
+  create?: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput> | Prisma.PortofolioCreateWithoutPortofolioCategoyInput[] | Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput[]
+  connectOrCreate?: Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput | Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput[]
+  createMany?: Prisma.PortofolioCreateManyPortofolioCategoyInputEnvelope
+  connect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type PortofolioUncheckedCreateNestedManyWithoutPortofolioCategoyInput = {
+  create?: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput> | Prisma.PortofolioCreateWithoutPortofolioCategoyInput[] | Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput[]
+  connectOrCreate?: Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput | Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput[]
+  createMany?: Prisma.PortofolioCreateManyPortofolioCategoyInputEnvelope
+  connect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type PortofolioUpdateManyWithoutPortofolioCategoyNestedInput = {
+  create?: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput> | Prisma.PortofolioCreateWithoutPortofolioCategoyInput[] | Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput[]
+  connectOrCreate?: Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput | Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput[]
+  upsert?: Prisma.PortofolioUpsertWithWhereUniqueWithoutPortofolioCategoyInput | Prisma.PortofolioUpsertWithWhereUniqueWithoutPortofolioCategoyInput[]
+  createMany?: Prisma.PortofolioCreateManyPortofolioCategoyInputEnvelope
+  set?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  disconnect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  delete?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  connect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  update?: Prisma.PortofolioUpdateWithWhereUniqueWithoutPortofolioCategoyInput | Prisma.PortofolioUpdateWithWhereUniqueWithoutPortofolioCategoyInput[]
+  updateMany?: Prisma.PortofolioUpdateManyWithWhereWithoutPortofolioCategoyInput | Prisma.PortofolioUpdateManyWithWhereWithoutPortofolioCategoyInput[]
+  deleteMany?: Prisma.PortofolioScalarWhereInput | Prisma.PortofolioScalarWhereInput[]
+}
+
+export type PortofolioUncheckedUpdateManyWithoutPortofolioCategoyNestedInput = {
+  create?: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput> | Prisma.PortofolioCreateWithoutPortofolioCategoyInput[] | Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput[]
+  connectOrCreate?: Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput | Prisma.PortofolioCreateOrConnectWithoutPortofolioCategoyInput[]
+  upsert?: Prisma.PortofolioUpsertWithWhereUniqueWithoutPortofolioCategoyInput | Prisma.PortofolioUpsertWithWhereUniqueWithoutPortofolioCategoyInput[]
+  createMany?: Prisma.PortofolioCreateManyPortofolioCategoyInputEnvelope
+  set?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  disconnect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  delete?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  connect?: Prisma.PortofolioWhereUniqueInput | Prisma.PortofolioWhereUniqueInput[]
+  update?: Prisma.PortofolioUpdateWithWhereUniqueWithoutPortofolioCategoyInput | Prisma.PortofolioUpdateWithWhereUniqueWithoutPortofolioCategoyInput[]
+  updateMany?: Prisma.PortofolioUpdateManyWithWhereWithoutPortofolioCategoyInput | Prisma.PortofolioUpdateManyWithWhereWithoutPortofolioCategoyInput[]
+  deleteMany?: Prisma.PortofolioScalarWhereInput | Prisma.PortofolioScalarWhereInput[]
+}
+
+export type PortofolioCreateWithoutPortofolioCategoyInput = {
+  title: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+}
+
+export type PortofolioUncheckedCreateWithoutPortofolioCategoyInput = {
+  id?: number
+  title: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+}
+
+export type PortofolioCreateOrConnectWithoutPortofolioCategoyInput = {
+  where: Prisma.PortofolioWhereUniqueInput
+  create: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput>
+}
+
+export type PortofolioCreateManyPortofolioCategoyInputEnvelope = {
+  data: Prisma.PortofolioCreateManyPortofolioCategoyInput | Prisma.PortofolioCreateManyPortofolioCategoyInput[]
+  skipDuplicates?: boolean
+}
+
+export type PortofolioUpsertWithWhereUniqueWithoutPortofolioCategoyInput = {
+  where: Prisma.PortofolioWhereUniqueInput
+  update: Prisma.XOR<Prisma.PortofolioUpdateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedUpdateWithoutPortofolioCategoyInput>
+  create: Prisma.XOR<Prisma.PortofolioCreateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedCreateWithoutPortofolioCategoyInput>
+}
+
+export type PortofolioUpdateWithWhereUniqueWithoutPortofolioCategoyInput = {
+  where: Prisma.PortofolioWhereUniqueInput
+  data: Prisma.XOR<Prisma.PortofolioUpdateWithoutPortofolioCategoyInput, Prisma.PortofolioUncheckedUpdateWithoutPortofolioCategoyInput>
+}
+
+export type PortofolioUpdateManyWithWhereWithoutPortofolioCategoyInput = {
+  where: Prisma.PortofolioScalarWhereInput
+  data: Prisma.XOR<Prisma.PortofolioUpdateManyMutationInput, Prisma.PortofolioUncheckedUpdateManyWithoutPortofolioCategoyInput>
+}
+
+export type PortofolioScalarWhereInput = {
+  AND?: Prisma.PortofolioScalarWhereInput | Prisma.PortofolioScalarWhereInput[]
+  OR?: Prisma.PortofolioScalarWhereInput[]
+  NOT?: Prisma.PortofolioScalarWhereInput | Prisma.PortofolioScalarWhereInput[]
+  id?: Prisma.IntFilter<"Portofolio"> | number
+  categoryId?: Prisma.IntFilter<"Portofolio"> | number
+  title?: Prisma.StringFilter<"Portofolio"> | string
+  description?: Prisma.StringFilter<"Portofolio"> | string
+  beforeImage?: Prisma.StringFilter<"Portofolio"> | string
+  afterImage?: Prisma.StringFilter<"Portofolio"> | string
+  isPublished?: Prisma.BoolFilter<"Portofolio"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Portofolio"> | Date | string
+}
+
+export type PortofolioCreateManyPortofolioCategoyInput = {
+  id?: number
+  title: string
+  description: string
+  beforeImage: string
+  afterImage: string
+  isPublished: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+}
+
+export type PortofolioUpdateWithoutPortofolioCategoyInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PortofolioUncheckedUpdateWithoutPortofolioCategoyInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PortofolioUncheckedUpdateManyWithoutPortofolioCategoyInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  beforeImage?: Prisma.StringFieldUpdateOperationsInput | string
+  afterImage?: Prisma.StringFieldUpdateOperationsInput | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type PortofolioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  categoryId?: boolean
   title?: boolean
-  category?: boolean
-  imageBefore?: boolean
-  imageAfter?: boolean
+  description?: boolean
+  beforeImage?: boolean
+  afterImage?: boolean
+  isPublished?: boolean
   createdAt?: boolean
+  updateAt?: boolean
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["portofolio"]>
 
 export type PortofolioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  categoryId?: boolean
   title?: boolean
-  category?: boolean
-  imageBefore?: boolean
-  imageAfter?: boolean
+  description?: boolean
+  beforeImage?: boolean
+  afterImage?: boolean
+  isPublished?: boolean
   createdAt?: boolean
+  updateAt?: boolean
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["portofolio"]>
 
 export type PortofolioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  categoryId?: boolean
   title?: boolean
-  category?: boolean
-  imageBefore?: boolean
-  imageAfter?: boolean
+  description?: boolean
+  beforeImage?: boolean
+  afterImage?: boolean
+  isPublished?: boolean
   createdAt?: boolean
+  updateAt?: boolean
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["portofolio"]>
 
 export type PortofolioSelectScalar = {
   id?: boolean
+  categoryId?: boolean
   title?: boolean
-  category?: boolean
-  imageBefore?: boolean
-  imageAfter?: boolean
+  description?: boolean
+  beforeImage?: boolean
+  afterImage?: boolean
+  isPublished?: boolean
   createdAt?: boolean
+  updateAt?: boolean
 }
 
-export type PortofolioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "category" | "imageBefore" | "imageAfter" | "createdAt", ExtArgs["result"]["portofolio"]>
+export type PortofolioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "title" | "description" | "beforeImage" | "afterImage" | "isPublished" | "createdAt" | "updateAt", ExtArgs["result"]["portofolio"]>
+export type PortofolioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
+}
+export type PortofolioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
+}
+export type PortofolioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  portofolioCategoy?: boolean | Prisma.PortofolioCategoryDefaultArgs<ExtArgs>
+}
 
 export type $PortofolioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Portofolio"
-  objects: {}
+  objects: {
+    portofolioCategoy: Prisma.$PortofolioCategoryPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    categoryId: number
     title: string
-    category: string
-    imageBefore: string
-    imageAfter: string
+    description: string
+    beforeImage: string
+    afterImage: string
+    isPublished: boolean
     createdAt: Date
+    updateAt: Date
   }, ExtArgs["result"]["portofolio"]>
   composites: {}
 }
@@ -828,6 +1072,7 @@ readonly fields: PortofolioFieldRefs;
  */
 export interface Prisma__PortofolioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  portofolioCategoy<T extends Prisma.PortofolioCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PortofolioCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__PortofolioCategoryClient<runtime.Types.Result.GetResult<Prisma.$PortofolioCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -858,11 +1103,14 @@ export interface Prisma__PortofolioClient<T, Null = never, ExtArgs extends runti
  */
 export interface PortofolioFieldRefs {
   readonly id: Prisma.FieldRef<"Portofolio", 'Int'>
+  readonly categoryId: Prisma.FieldRef<"Portofolio", 'Int'>
   readonly title: Prisma.FieldRef<"Portofolio", 'String'>
-  readonly category: Prisma.FieldRef<"Portofolio", 'String'>
-  readonly imageBefore: Prisma.FieldRef<"Portofolio", 'String'>
-  readonly imageAfter: Prisma.FieldRef<"Portofolio", 'String'>
+  readonly description: Prisma.FieldRef<"Portofolio", 'String'>
+  readonly beforeImage: Prisma.FieldRef<"Portofolio", 'String'>
+  readonly afterImage: Prisma.FieldRef<"Portofolio", 'String'>
+  readonly isPublished: Prisma.FieldRef<"Portofolio", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Portofolio", 'DateTime'>
+  readonly updateAt: Prisma.FieldRef<"Portofolio", 'DateTime'>
 }
     
 
@@ -879,6 +1127,10 @@ export type PortofolioFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * Filter, which Portofolio to fetch.
    */
@@ -898,6 +1150,10 @@ export type PortofolioFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
+  /**
    * Filter, which Portofolio to fetch.
    */
   where: Prisma.PortofolioWhereUniqueInput
@@ -915,6 +1171,10 @@ export type PortofolioFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * Filter, which Portofolio to fetch.
    */
@@ -964,6 +1224,10 @@ export type PortofolioFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
+  /**
    * Filter, which Portofolio to fetch.
    */
   where?: Prisma.PortofolioWhereInput
@@ -1011,6 +1275,10 @@ export type PortofolioFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * Filter, which Portofolios to fetch.
    */
@@ -1060,6 +1328,10 @@ export type PortofolioCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
+  /**
    * The data needed to create a Portofolio.
    */
   data: Prisma.XOR<Prisma.PortofolioCreateInput, Prisma.PortofolioUncheckedCreateInput>
@@ -1093,6 +1365,10 @@ export type PortofolioCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.PortofolioCreateManyInput | Prisma.PortofolioCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1107,6 +1383,10 @@ export type PortofolioUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * The data needed to update a Portofolio.
    */
@@ -1159,6 +1439,10 @@ export type PortofolioUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Portofolios to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1173,6 +1457,10 @@ export type PortofolioUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * The filter to search for the Portofolio to update in case it exists.
    */
@@ -1199,6 +1487,10 @@ export type PortofolioDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
   /**
    * Filter which Portofolio to delete.
    */
@@ -1231,4 +1523,8 @@ export type PortofolioDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Portofolio
    */
   omit?: Prisma.PortofolioOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PortofolioInclude<ExtArgs> | null
 }

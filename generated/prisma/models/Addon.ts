@@ -39,19 +39,31 @@ export type AddonSumAggregateOutputType = {
 export type AddonMinAggregateOutputType = {
   id: number | null
   name: string | null
+  description: string | null
   price: number | null
+  isActive: boolean | null
+  createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type AddonMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  description: string | null
   price: number | null
+  isActive: boolean | null
+  createdAt: Date | null
+  updateAt: Date | null
 }
 
 export type AddonCountAggregateOutputType = {
   id: number
   name: number
+  description: number
   price: number
+  isActive: number
+  createdAt: number
+  updateAt: number
   _all: number
 }
 
@@ -69,19 +81,31 @@ export type AddonSumAggregateInputType = {
 export type AddonMinAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   price?: true
+  isActive?: true
+  createdAt?: true
+  updateAt?: true
 }
 
 export type AddonMaxAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   price?: true
+  isActive?: true
+  createdAt?: true
+  updateAt?: true
 }
 
 export type AddonCountAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   price?: true
+  isActive?: true
+  createdAt?: true
+  updateAt?: true
   _all?: true
 }
 
@@ -174,7 +198,11 @@ export type AddonGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type AddonGroupByOutputType = {
   id: number
   name: string
+  description: string
   price: number
+  isActive: boolean
+  createdAt: Date
+  updateAt: Date
   _count: AddonCountAggregateOutputType | null
   _avg: AddonAvgAggregateOutputType | null
   _sum: AddonSumAggregateOutputType | null
@@ -203,14 +231,24 @@ export type AddonWhereInput = {
   NOT?: Prisma.AddonWhereInput | Prisma.AddonWhereInput[]
   id?: Prisma.IntFilter<"Addon"> | number
   name?: Prisma.StringFilter<"Addon"> | string
+  description?: Prisma.StringFilter<"Addon"> | string
   price?: Prisma.IntFilter<"Addon"> | number
+  isActive?: Prisma.BoolFilter<"Addon"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Addon"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Addon"> | Date | string
+  serviceAddons?: Prisma.ServiceAddonListRelationFilter
   bookingAddons?: Prisma.BookingAddonListRelationFilter
 }
 
 export type AddonOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
+  serviceAddons?: Prisma.ServiceAddonOrderByRelationAggregateInput
   bookingAddons?: Prisma.BookingAddonOrderByRelationAggregateInput
 }
 
@@ -220,14 +258,23 @@ export type AddonWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.AddonWhereInput[]
   NOT?: Prisma.AddonWhereInput | Prisma.AddonWhereInput[]
   name?: Prisma.StringFilter<"Addon"> | string
+  description?: Prisma.StringFilter<"Addon"> | string
   price?: Prisma.IntFilter<"Addon"> | number
+  isActive?: Prisma.BoolFilter<"Addon"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Addon"> | Date | string
+  updateAt?: Prisma.DateTimeFilter<"Addon"> | Date | string
+  serviceAddons?: Prisma.ServiceAddonListRelationFilter
   bookingAddons?: Prisma.BookingAddonListRelationFilter
 }, "id">
 
 export type AddonOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
   _count?: Prisma.AddonCountOrderByAggregateInput
   _avg?: Prisma.AddonAvgOrderByAggregateInput
   _max?: Prisma.AddonMaxOrderByAggregateInput
@@ -241,61 +288,96 @@ export type AddonScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AddonScalarWhereWithAggregatesInput | Prisma.AddonScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Addon"> | number
   name?: Prisma.StringWithAggregatesFilter<"Addon"> | string
+  description?: Prisma.StringWithAggregatesFilter<"Addon"> | string
   price?: Prisma.IntWithAggregatesFilter<"Addon"> | number
+  isActive?: Prisma.BoolWithAggregatesFilter<"Addon"> | boolean
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Addon"> | Date | string
+  updateAt?: Prisma.DateTimeWithAggregatesFilter<"Addon"> | Date | string
 }
 
 export type AddonCreateInput = {
   name: string
+  description: string
   price: number
-  bookingAddons?: Prisma.BookingAddonCreateNestedManyWithoutAddonInput
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonCreateNestedManyWithoutAddonInput
+  bookingAddons?: Prisma.BookingAddonCreateNestedManyWithoutAdddonInput
 }
 
 export type AddonUncheckedCreateInput = {
   id?: number
   name: string
+  description: string
   price: number
-  bookingAddons?: Prisma.BookingAddonUncheckedCreateNestedManyWithoutAddonInput
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedCreateNestedManyWithoutAddonInput
+  bookingAddons?: Prisma.BookingAddonUncheckedCreateNestedManyWithoutAdddonInput
 }
 
 export type AddonUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  bookingAddons?: Prisma.BookingAddonUpdateManyWithoutAddonNestedInput
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUpdateManyWithoutAddonNestedInput
+  bookingAddons?: Prisma.BookingAddonUpdateManyWithoutAdddonNestedInput
 }
 
 export type AddonUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  bookingAddons?: Prisma.BookingAddonUncheckedUpdateManyWithoutAddonNestedInput
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedUpdateManyWithoutAddonNestedInput
+  bookingAddons?: Prisma.BookingAddonUncheckedUpdateManyWithoutAdddonNestedInput
 }
 
 export type AddonCreateManyInput = {
   id?: number
   name: string
+  description: string
   price: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
 }
 
 export type AddonUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AddonUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type AddonScalarRelationFilter = {
-  is?: Prisma.AddonWhereInput
-  isNot?: Prisma.AddonWhereInput
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AddonCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type AddonAvgOrderByAggregateInput = {
@@ -306,18 +388,45 @@ export type AddonAvgOrderByAggregateInput = {
 export type AddonMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type AddonMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updateAt?: Prisma.SortOrder
 }
 
 export type AddonSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
+}
+
+export type AddonScalarRelationFilter = {
+  is?: Prisma.AddonWhereInput
+  isNot?: Prisma.AddonWhereInput
+}
+
+export type AddonCreateNestedOneWithoutServiceAddonsInput = {
+  create?: Prisma.XOR<Prisma.AddonCreateWithoutServiceAddonsInput, Prisma.AddonUncheckedCreateWithoutServiceAddonsInput>
+  connectOrCreate?: Prisma.AddonCreateOrConnectWithoutServiceAddonsInput
+  connect?: Prisma.AddonWhereUniqueInput
+}
+
+export type AddonUpdateOneRequiredWithoutServiceAddonsNestedInput = {
+  create?: Prisma.XOR<Prisma.AddonCreateWithoutServiceAddonsInput, Prisma.AddonUncheckedCreateWithoutServiceAddonsInput>
+  connectOrCreate?: Prisma.AddonCreateOrConnectWithoutServiceAddonsInput
+  upsert?: Prisma.AddonUpsertWithoutServiceAddonsInput
+  connect?: Prisma.AddonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AddonUpdateToOneWithWhereWithoutServiceAddonsInput, Prisma.AddonUpdateWithoutServiceAddonsInput>, Prisma.AddonUncheckedUpdateWithoutServiceAddonsInput>
 }
 
 export type AddonCreateNestedOneWithoutBookingAddonsInput = {
@@ -334,15 +443,83 @@ export type AddonUpdateOneRequiredWithoutBookingAddonsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AddonUpdateToOneWithWhereWithoutBookingAddonsInput, Prisma.AddonUpdateWithoutBookingAddonsInput>, Prisma.AddonUncheckedUpdateWithoutBookingAddonsInput>
 }
 
+export type AddonCreateWithoutServiceAddonsInput = {
+  name: string
+  description: string
+  price: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  bookingAddons?: Prisma.BookingAddonCreateNestedManyWithoutAdddonInput
+}
+
+export type AddonUncheckedCreateWithoutServiceAddonsInput = {
+  id?: number
+  name: string
+  description: string
+  price: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  bookingAddons?: Prisma.BookingAddonUncheckedCreateNestedManyWithoutAdddonInput
+}
+
+export type AddonCreateOrConnectWithoutServiceAddonsInput = {
+  where: Prisma.AddonWhereUniqueInput
+  create: Prisma.XOR<Prisma.AddonCreateWithoutServiceAddonsInput, Prisma.AddonUncheckedCreateWithoutServiceAddonsInput>
+}
+
+export type AddonUpsertWithoutServiceAddonsInput = {
+  update: Prisma.XOR<Prisma.AddonUpdateWithoutServiceAddonsInput, Prisma.AddonUncheckedUpdateWithoutServiceAddonsInput>
+  create: Prisma.XOR<Prisma.AddonCreateWithoutServiceAddonsInput, Prisma.AddonUncheckedCreateWithoutServiceAddonsInput>
+  where?: Prisma.AddonWhereInput
+}
+
+export type AddonUpdateToOneWithWhereWithoutServiceAddonsInput = {
+  where?: Prisma.AddonWhereInput
+  data: Prisma.XOR<Prisma.AddonUpdateWithoutServiceAddonsInput, Prisma.AddonUncheckedUpdateWithoutServiceAddonsInput>
+}
+
+export type AddonUpdateWithoutServiceAddonsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookingAddons?: Prisma.BookingAddonUpdateManyWithoutAdddonNestedInput
+}
+
+export type AddonUncheckedUpdateWithoutServiceAddonsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookingAddons?: Prisma.BookingAddonUncheckedUpdateManyWithoutAdddonNestedInput
+}
+
 export type AddonCreateWithoutBookingAddonsInput = {
   name: string
+  description: string
   price: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonCreateNestedManyWithoutAddonInput
 }
 
 export type AddonUncheckedCreateWithoutBookingAddonsInput = {
   id?: number
   name: string
+  description: string
   price: number
+  isActive: boolean
+  createdAt?: Date | string
+  updateAt?: Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedCreateNestedManyWithoutAddonInput
 }
 
 export type AddonCreateOrConnectWithoutBookingAddonsInput = {
@@ -363,13 +540,23 @@ export type AddonUpdateToOneWithWhereWithoutBookingAddonsInput = {
 
 export type AddonUpdateWithoutBookingAddonsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUpdateManyWithoutAddonNestedInput
 }
 
 export type AddonUncheckedUpdateWithoutBookingAddonsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updateAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  serviceAddons?: Prisma.ServiceAddonUncheckedUpdateManyWithoutAddonNestedInput
 }
 
 
@@ -378,10 +565,12 @@ export type AddonUncheckedUpdateWithoutBookingAddonsInput = {
  */
 
 export type AddonCountOutputType = {
+  serviceAddons: number
   bookingAddons: number
 }
 
 export type AddonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  serviceAddons?: boolean | AddonCountOutputTypeCountServiceAddonsArgs
   bookingAddons?: boolean | AddonCountOutputTypeCountBookingAddonsArgs
 }
 
@@ -398,6 +587,13 @@ export type AddonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * AddonCountOutputType without action
  */
+export type AddonCountOutputTypeCountServiceAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceAddonWhereInput
+}
+
+/**
+ * AddonCountOutputType without action
+ */
 export type AddonCountOutputTypeCountBookingAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BookingAddonWhereInput
 }
@@ -406,7 +602,12 @@ export type AddonCountOutputTypeCountBookingAddonsArgs<ExtArgs extends runtime.T
 export type AddonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   price?: boolean
+  isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
+  serviceAddons?: boolean | Prisma.Addon$serviceAddonsArgs<ExtArgs>
   bookingAddons?: boolean | Prisma.Addon$bookingAddonsArgs<ExtArgs>
   _count?: boolean | Prisma.AddonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["addon"]>
@@ -414,23 +615,36 @@ export type AddonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type AddonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   price?: boolean
+  isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }, ExtArgs["result"]["addon"]>
 
 export type AddonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   price?: boolean
+  isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }, ExtArgs["result"]["addon"]>
 
 export type AddonSelectScalar = {
   id?: boolean
   name?: boolean
+  description?: boolean
   price?: boolean
+  isActive?: boolean
+  createdAt?: boolean
+  updateAt?: boolean
 }
 
-export type AddonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "price", ExtArgs["result"]["addon"]>
+export type AddonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "isActive" | "createdAt" | "updateAt", ExtArgs["result"]["addon"]>
 export type AddonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  serviceAddons?: boolean | Prisma.Addon$serviceAddonsArgs<ExtArgs>
   bookingAddons?: boolean | Prisma.Addon$bookingAddonsArgs<ExtArgs>
   _count?: boolean | Prisma.AddonCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -440,12 +654,17 @@ export type AddonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $AddonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Addon"
   objects: {
+    serviceAddons: Prisma.$ServiceAddonPayload<ExtArgs>[]
     bookingAddons: Prisma.$BookingAddonPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    description: string
     price: number
+    isActive: boolean
+    createdAt: Date
+    updateAt: Date
   }, ExtArgs["result"]["addon"]>
   composites: {}
 }
@@ -840,6 +1059,7 @@ readonly fields: AddonFieldRefs;
  */
 export interface Prisma__AddonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  serviceAddons<T extends Prisma.Addon$serviceAddonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Addon$serviceAddonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceAddonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookingAddons<T extends Prisma.Addon$bookingAddonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Addon$bookingAddonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingAddonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -872,7 +1092,11 @@ export interface Prisma__AddonClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface AddonFieldRefs {
   readonly id: Prisma.FieldRef<"Addon", 'Int'>
   readonly name: Prisma.FieldRef<"Addon", 'String'>
+  readonly description: Prisma.FieldRef<"Addon", 'String'>
   readonly price: Prisma.FieldRef<"Addon", 'Int'>
+  readonly isActive: Prisma.FieldRef<"Addon", 'Boolean'>
+  readonly createdAt: Prisma.FieldRef<"Addon", 'DateTime'>
+  readonly updateAt: Prisma.FieldRef<"Addon", 'DateTime'>
 }
     
 
@@ -1263,6 +1487,30 @@ export type AddonDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Addons to delete.
    */
   limit?: number
+}
+
+/**
+ * Addon.serviceAddons
+ */
+export type Addon$serviceAddonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceAddon
+   */
+  select?: Prisma.ServiceAddonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceAddon
+   */
+  omit?: Prisma.ServiceAddonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceAddonInclude<ExtArgs> | null
+  where?: Prisma.ServiceAddonWhereInput
+  orderBy?: Prisma.ServiceAddonOrderByWithRelationInput | Prisma.ServiceAddonOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceAddonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceAddonScalarFieldEnum | Prisma.ServiceAddonScalarFieldEnum[]
 }
 
 /**
