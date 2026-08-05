@@ -10,6 +10,7 @@
 */
 
 export const UserRole = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
   ADMIN: 'ADMIN'
 } as const
 
