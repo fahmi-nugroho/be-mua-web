@@ -3,8 +3,11 @@ import multer, { type FileFilterCallback } from "multer";
 import portofolioController from "../controllers/portofolio.controller.ts";
 import path from "path";
 import { ResponseError } from "../error/response-error.ts";
+import checkAuth from "../middlewares/auth.middleware.ts";
+import authorize from "../middlewares/authorize.middleware.ts";
 
 const router = Router();
+router.use(checkAuth, authorize("SUPER_ADMIN"));
 
 // Konfigurasi filter khusus gambar
 const imageFilter = (
