@@ -11,7 +11,6 @@ app.use(express.json());
 
 app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/blocked-date", blockedDateRoutes);
-// TODO Revamp Auth with actual user from db
 app.use("/api/v1/auth", authRoutes);
 // TODO Add data portofolio category first
 // TODO Revamp Portofolio with new db schema
