@@ -14,7 +14,6 @@ app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/blocked-date", blockedDateRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/portofolio-category", portofolioCategoryRoutes);
-// TODO Revamp Portofolio with new db schema
 app.use("/api/v1/portofolio", portofolioRoutes);
 
 app.use(errorMiddleware);

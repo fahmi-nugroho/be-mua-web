@@ -34,20 +34,20 @@ const getPortofolio = async (request: any) => {
 
 const createPortofolio = async (
   request: any,
-  files: { imageBefore: Express.Multer.File; imageAfter: Express.Multer.File },
+  files: { beforeImage: Express.Multer.File; afterImage: Express.Multer.File },
 ) => {
   const createRequest = validate(createPortofolioValidation, request);
 
-  const fileBefore = fs.readFileSync(files.imageBefore.path);
-  const base64Before = `data:${files.imageBefore.mimetype};base64,${fileBefore.toString("base64")}`;
-  const fileAfter = fs.readFileSync(files.imageAfter.path);
-  const base64After = `data:${files.imageAfter.mimetype};base64,${fileAfter.toString("base64")}`;
+  const fileBefore = fs.readFileSync(files.beforeImage.path);
+  const base64Before = `data:${files.beforeImage.mimetype};base64,${fileBefore.toString("base64")}`;
+  const fileAfter = fs.readFileSync(files.afterImage.path);
+  const base64After = `data:${files.afterImage.mimetype};base64,${fileAfter.toString("base64")}`;
 
   return prisma.portofolio.create({
     data: {
       ...createRequest,
-      imageBefore: base64Before,
-      imageAfter: base64After,
+      beforeImage: base64Before,
+      afterImage: base64After,
     },
   });
 };
@@ -56,8 +56,8 @@ const updatePortofolio = async (
   id: number,
   request: any,
   files: {
-    imageBefore: Express.Multer.File | undefined;
-    imageAfter: Express.Multer.File | undefined;
+    beforeImage: Express.Multer.File | undefined;
+    afterImage: Express.Multer.File | undefined;
   },
 ) => {
   const totalPortofolioInDatabase = await prisma.portofolio.count({
@@ -70,17 +70,17 @@ const updatePortofolio = async (
 
   const updateRequest = validate(updatePortofolioValidation, request);
   const tempData = updateRequest || {};
-  if (files.imageBefore) {
-    const fileBefore = fs.readFileSync(files.imageBefore.path);
-    tempData.base64Before = `data:${files.imageBefore.mimetype};base64,${fileBefore.toString("base64")}`;
+  if (files.beforeImage) {
+    const fileBefore = fs.readFileSync(files.beforeImage.path);
+    tempData.beforeImage = `data:${files.beforeImage.mimetype};base64,${fileBefore.toString("base64")}`;
   }
-  if (files.imageAfter) {
-    const fileAfter = fs.readFileSync(files.imageAfter.path);
-    tempData.base64After = `data:${files.imageAfter.mimetype};base64,${fileAfter.toString("base64")}`;
+  if (files.afterImage) {
+    const fileAfter = fs.readFileSync(files.afterImage.path);
+    tempData.afterImage = `data:${files.afterImage.mimetype};base64,${fileAfter.toString("base64")}`;
   }
   return prisma.portofolio.update({
     where: { id: id },
-    data: tempData,
+    data: { ...tempData },
   });
 };
 

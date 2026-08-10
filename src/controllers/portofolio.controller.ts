@@ -27,18 +27,18 @@ const createPortofolio = async (
   try {
     const files = req.files;
     if (!files || Array.isArray(files)) {
-      throw new ResponseError(400, "imageBefore dan imageAfter wajib diunggah");
+      throw new ResponseError(400, "beforeImage dan afterImage wajib diunggah");
     }
 
-    const imageBefore = files["imageBefore"]?.[0];
-    const imageAfter = files["imageAfter"]?.[0];
-    if (!imageBefore || !imageAfter) {
-      throw new ResponseError(400, "imageBefore dan imageAfter wajib diunggah");
+    const beforeImage = files["beforeImage"]?.[0];
+    const afterImage = files["afterImage"]?.[0];
+    if (!beforeImage || !afterImage) {
+      throw new ResponseError(400, "beforeImage dan afterImage wajib diunggah");
     }
 
     const result = await portofolioService.createPortofolio(req.body, {
-      imageBefore,
-      imageAfter,
+      beforeImage,
+      afterImage,
     });
     await cleanupUploadedFiles(req.files);
     res.status(201).json({
@@ -58,11 +58,11 @@ const updatePortofolio = async (
 ) => {
   try {
     const files = req.files;
-    let imageBefore;
-    let imageAfter;
+    let beforeImage;
+    let afterImage;
     if (files && !Array.isArray(files)) {
-      imageBefore = files["imageBefore"]?.[0];
-      imageAfter = files["imageAfter"]?.[0];
+      beforeImage = files["beforeImage"]?.[0];
+      afterImage = files["afterImage"]?.[0];
     }
 
     const portofolioId = parseInt(req.params["portofolioId"] as string);
@@ -73,8 +73,8 @@ const updatePortofolio = async (
       portofolioId,
       req.body,
       {
-        imageBefore,
-        imageAfter,
+        beforeImage,
+        afterImage,
       },
     );
     await cleanupUploadedFiles(req.files);

@@ -36,13 +36,17 @@ const upload = multer({
   limits: { fileSize: 5000000 },
 });
 const uploadMiddleware = upload.fields([
-  { name: "imageBefore", maxCount: 1 },
-  { name: "imageAfter", maxCount: 1 },
+  { name: "beforeImage", maxCount: 1 },
+  { name: "afterImage", maxCount: 1 },
 ]);
 
 router.get("/", portofolioController.getPortofolio);
 router.post("/", uploadMiddleware, portofolioController.createPortofolio);
-router.put("/:portofolioId", portofolioController.updatePortofolio);
+router.put(
+  "/:portofolioId",
+  uploadMiddleware,
+  portofolioController.updatePortofolio,
+);
 router.delete("/:portofolioId", portofolioController.deletePortofolio);
 
 export default router;
