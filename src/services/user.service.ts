@@ -15,6 +15,7 @@ const getUser = async (request: any) => {
     prisma.user.findMany({
       skip: skip,
       take: parseInt(pageSize),
+      omit: { password: true },
     }),
     prisma.user.count(),
   ]);
